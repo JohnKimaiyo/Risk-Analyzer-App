@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h2>Risk Overview</h2>
+<div class="row">{% for k, v in kpis.items() %}<div class="col-md-3"><div class="card card-body mb-3"><small>{{ k }}</small><h4>{{ v }}</h4></div></div>{% endfor %}</div>
+{% for c in charts %}<div class="card mb-3">{{ c|safe }}</div>{% endfor %}
+<div class="mb-2">{% for l in ['All','High','Medium','Low'] %}<a class="btn btn-sm me-1 {{ 'btn-primary' if l == level else 'btn-outline-primary' }}" href="?level={{ l }}">{{ l }}</a>{% endfor %}
+<a class="btn btn-sm btn-success" href="{{ url_for('risk_export') }}">Download risk register</a></div>
+<p>Top 100 records by score. Scores are review priorities, not proof of fraud or error.</p>
+<div class="table-responsive">{{ table|safe }}</div>{% endblock %}

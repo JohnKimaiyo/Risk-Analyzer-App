@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h2>Machine Learning</h2>
+<form method="post" class="row g-2 mb-3">
+<div class="col-md-4"><select class="form-select" name="task"><option value="predict">Predict a column</option><option value="cluster">Group records (K-Means)</option><option value="anomaly">Find anomalies</option></select></div>
+<div class="col-md-4"><select class="form-select" name="target">{% for c in cols %}<option>{{ c }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><button class="btn btn-primary">Train</button></div></form>
+{% if notes %}<ul>{% for n in notes %}<li>{{ n }}</li>{% endfor %}</ul><a class="btn btn-success mb-2" href="/predictions">Download results</a>
+<div class="table-responsive">{{ table|safe }}</div>{% endif %}{% endblock %}

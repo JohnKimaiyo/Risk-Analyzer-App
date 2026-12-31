@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}<h2>Ask your data</h2>
+<form class="input-group mb-3"><input class="form-control" name="q" value="{{ q }}" placeholder="total revenue by region"><button class="btn btn-primary">Ask</button></form>
+{% if table %}<div class="table-responsive">{{ table|safe }}</div>{% endif %}{% endblock %}

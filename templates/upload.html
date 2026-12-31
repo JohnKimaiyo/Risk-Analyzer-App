@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h2>Upload data</h2>
+<form method="post" enctype="multipart/form-data" class="card card-body">
+<input class="form-control mb-2" type="file" name="files" accept=".csv,.xlsx" multiple required>
+<input class="form-control mb-2" name="sheet" placeholder="Excel sheet name (optional)">
+<button class="btn btn-primary">Analyze Data</button></form>{% endblock %}

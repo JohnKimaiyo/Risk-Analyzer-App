@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h2>{{ title }}</h2>
+<div class="row">{% for k, v in (kpis or {}).items() %}<div class="col-md-3"><div class="card card-body mb-3"><small>{{ k }}</small><h4>{{ v }}</h4></div></div>{% endfor %}</div>
+{% if findings %}<ul>{% for f in findings %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+{% for c in charts or [] %}<div class="card mb-3">{{ c|safe }}</div>{% endfor %}
+<div class="table-responsive">{{ table|safe }}</div>{% endblock %}

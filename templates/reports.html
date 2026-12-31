@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h2>Reports &amp; Export</h2>
+{% for k in ['xlsx','pdf','csv','html'] %}<a class="btn btn-outline-primary me-2" href="{{ url_for('download', kind=k) }}">{{ k|upper }}</a>{% endfor %}{% endblock %}
